@@ -1,6 +1,7 @@
 import express from "express";
 import { connectDB } from "./db/db.js";
 import galleryRouter from "./routes/gallery.router.js";
+import authRouter from "./routes/auth.router.js";
 
 import cors from "cors";
 
@@ -20,6 +21,8 @@ app.use(
 );
 
 connectDB();
+
+app.use("/api/auth", authRouter);
 
 app.use("/api/gallery", galleryRouter);
 

@@ -6,13 +6,14 @@ import {
   updateGalleryItem,
   deleteGalleryItem,
 } from "../controllers/gallery.controller.js";
+import { protect, adminOnly } from "../middleware/auth.middleware.js";
 
 const router = express.Router();
 
 router.get("/", getGalleryItems);
 router.get("/:id", getGalleryItem);
-router.post("/", createGalleryItem);
-router.put("/:id", updateGalleryItem);
-router.delete("/:id", deleteGalleryItem);
+router.post("/", protect, adminOnly, createGalleryItem);
+router.put("/:id", protect, adminOnly, updateGalleryItem);
+router.delete("/:id", protect, adminOnly, deleteGalleryItem);
 
 export default router;
