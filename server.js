@@ -2,12 +2,13 @@ import express from "express";
 import { connectDB } from "./db/db.js";
 import galleryRouter from "./routes/gallery.router.js";
 import authRouter from "./routes/auth.router.js";
-
+import dotenv from "dotenv";
 import cors from "cors";
 
 const app = express();
 app.use(express.json());
 app.use(cors());
+dotenv.config();
 
 // ✅ Enable CORS for both localhost and production frontend
 app.use(
