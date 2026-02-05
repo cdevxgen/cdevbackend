@@ -1,9 +1,11 @@
 import express from "express";
+import dotenv from "dotenv";
+import cors from "cors";
+
 import { connectDB } from "./db/db.js";
 import galleryRouter from "./routes/gallery.router.js";
 import authRouter from "./routes/auth.router.js";
-import dotenv from "dotenv";
-import cors from "cors";
+import annadataRouter from "./routes/annadata.router.js";
 
 const app = express();
 app.use(express.json());
@@ -26,6 +28,7 @@ connectDB();
 app.use("/api/auth", authRouter);
 
 app.use("/api/gallery", galleryRouter);
+app.use("/api/annadata", annadataRouter);
 
 app.get("/", (req, res) => {
   res.send("API is running...");
