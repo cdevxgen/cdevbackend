@@ -6,6 +6,7 @@ import { connectDB } from "./db/db.js";
 import galleryRouter from "./routes/gallery.router.js";
 import authRouter from "./routes/auth.router.js";
 import annadataRouter from "./routes/annadata.router.js";
+import serviceRoutes from "./routes/service.router.js";
 
 const app = express();
 app.use(express.json());
@@ -29,6 +30,7 @@ app.use("/api/auth", authRouter);
 
 app.use("/api/gallery", galleryRouter);
 app.use("/api/annadata", annadataRouter);
+app.use("/api/services", serviceRoutes);
 
 app.get("/", (req, res) => {
   res.send("API is running...");
